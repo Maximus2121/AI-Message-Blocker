@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Message Blocker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Message Blocker</h1>
+    <p>Enter a message to check</p>
+
+    <textarea id="message" placeholder="Type your message here..."></textarea>
+
+    <button onclick="checkMessage()">Check</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkMessage() {
+    const msg = document.getElementById("message").value;
+
+    fetch("/check", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: msg})
+    })
+    .then(res => res.json())
+    .then(data => {
+        const result = document.getElementById("result");
+        if (data.status === "BLOCKED") {
+            result.innerHTML = "❌ BLOCKED: " + data.reason;
+            result.className = "blocked";
+        } else {
+            result.innerHTML = "✅ ALLOWED: " + data.reason;
+            result.className = "allowed";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
